@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder foto: kopi bubuk Simbah Hitam Murni di meja kayu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F0E6"/><stop offset="1" stop-color="#EADDCB"/></linearGradient>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC2A2"/><stop offset="1" stop-color="#CBA982"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="390" cy="290" r="200" fill="#FCF8F2" opacity=".7"/>
+  <rect y="430" width="800" height="170" fill="url(#tb)"/>
+  <path d="M0 430h800" stroke="#B8936C" stroke-width="2"/>
+  <path d="M60 470c110 10 220 10 320 0M520 520c100-8 190-6 250 4M40 552c130 8 260 6 370-2" fill="none" stroke="#B8936C" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+
+  <!-- mangkuk kopi bubuk -->
+  <ellipse cx="588" cy="494" rx="98" ry="14" fill="#2C1E16" opacity=".14"/>
+  <path d="M498 440h180c-8 44-38 68-90 68s-82-24-90-68Z" fill="#FAF6F0" stroke="#E1D2C0" stroke-width="2"/>
+  <path d="M508 438c22-44 138-44 160 0Z" fill="#3B2619"/>
+  <path d="M530 424c14-13 28-20 44-23M582 418c15 0 28 4 40 11" fill="none" stroke="#5B3B26" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+
+  <!-- kantong kopi -->
+  <ellipse cx="330" cy="466" rx="126" ry="16" fill="#2C1E16" opacity=".12"/>
+  <rect x="240" y="176" width="190" height="286" rx="18" fill="#D9B68C" stroke="#C49B6C" stroke-width="2.5"/>
+  <rect x="240" y="150" width="190" height="38" rx="10" fill="#C79E70" stroke="#B88E60" stroke-width="2"/>
+  <rect x="270" y="246" width="130" height="136" rx="10" fill="#FAF6F0"/>
+  <g transform="translate(335 284) rotate(32)">
+    <ellipse rx="14" ry="20" fill="#2C1E16"/>
+    <path d="M0-13c5 4 5 9 0 13s-5 9 0 13" fill="none" stroke="#FAF6F0" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <rect x="294" y="320" width="82" height="8" rx="4" fill="#2C1E16"/>
+  <rect x="294" y="338" width="60" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+  <rect x="294" y="354" width="72" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+
+  <!-- biji kopi -->
+  <g fill="#2C1E16">
+    <g transform="translate(150 486) rotate(-24)"><ellipse rx="19" ry="13"/><path d="M-14 0c5-6 9 6 14 0s9 6 14 0" fill="none" stroke="#8A6A50" stroke-width="2.4"/></g>
+    <g transform="translate(196 514) rotate(16)"><ellipse rx="19" ry="13"/><path d="M-14 0c5-6 9 6 14 0s9 6 14 0" fill="none" stroke="#8A6A50" stroke-width="2.4"/></g>
+  </g>
+
+  <rect x="26" y="544" width="312" height="34" rx="17" fill="#FAF6F0" opacity=".92"/>
+  <text x="44" y="566" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6B584E">Placeholder foto — ganti dengan foto asli</text>
+</svg>

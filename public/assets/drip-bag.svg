@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder foto: paket drip bag Kopi Simbah">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F0E6"/><stop offset="1" stop-color="#EADDCB"/></linearGradient>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC2A2"/><stop offset="1" stop-color="#CBA982"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="290" r="205" fill="#FCF8F2" opacity=".7"/>
+  <rect y="448" width="800" height="152" fill="url(#tb)"/>
+  <path d="M0 448h800" stroke="#B8936C" stroke-width="2"/>
+  <path d="M60 490c110 10 220 10 320 0M470 534c110-8 200-6 280 4M40 556c130 8 260 6 370-2" fill="none" stroke="#B8936C" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+
+  <!-- kantong kecil -->
+  <ellipse cx="285" cy="470" rx="106" ry="14" fill="#2C1E16" opacity=".12"/>
+  <rect x="200" y="196" width="170" height="266" rx="16" fill="#D9B68C" stroke="#C49B6C" stroke-width="2.5"/>
+  <rect x="200" y="170" width="170" height="36" rx="10" fill="#C79E70" stroke="#B88E60" stroke-width="2"/>
+  <rect x="226" y="262" width="118" height="122" rx="10" fill="#FAF6F0"/>
+  <g transform="translate(285 300) rotate(32)">
+    <ellipse rx="13" ry="18" fill="#B4532A"/>
+    <path d="M0-12c5 4 5 8 0 12s-5 8 0 12" fill="none" stroke="#FAF6F0" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <rect x="248" y="332" width="74" height="7" rx="3.5" fill="#2C1E16"/>
+  <rect x="248" y="348" width="54" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+
+  <!-- tiga sachet drip bag -->
+  <g transform="translate(452 452) rotate(-8)">
+    <rect x="-46" y="-168" width="92" height="168" rx="9" fill="#F5E9D8" stroke="#D6C0A0" stroke-width="2.5"/>
+    <rect x="-46" y="-168" width="92" height="26" rx="9" fill="#E3D1B6"/>
+    <rect x="-30" y="-118" width="60" height="8" rx="4" fill="#2C1E16"/>
+    <rect x="-30" y="-102" width="42" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+    <g transform="translate(0 -58) rotate(30)">
+      <ellipse rx="10" ry="14" fill="#B4532A"/>
+      <path d="M0-10c4 3 4 7 0 10s-4 7 0 10" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(548 458) rotate(1)">
+    <rect x="-46" y="-168" width="92" height="168" rx="9" fill="#F8EEE0" stroke="#D6C0A0" stroke-width="2.5"/>
+    <rect x="-46" y="-168" width="92" height="26" rx="9" fill="#E7D6BC"/>
+    <rect x="-30" y="-118" width="60" height="8" rx="4" fill="#4A5D4E"/>
+    <rect x="-30" y="-102" width="42" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+    <g transform="translate(0 -58) rotate(30)">
+      <ellipse rx="10" ry="14" fill="#4A5D4E"/>
+      <path d="M0-10c4 3 4 7 0 10s-4 7 0 10" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(644 452) rotate(9)">
+    <rect x="-46" y="-168" width="92" height="168" rx="9" fill="#F5E9D8" stroke="#D6C0A0" stroke-width="2.5"/>
+    <rect x="-46" y="-168" width="92" height="26" rx="9" fill="#E3D1B6"/>
+    <rect x="-30" y="-118" width="60" height="8" rx="4" fill="#2C1E16"/>
+    <rect x="-30" y="-102" width="42" height="6" rx="3" fill="#6B584E" opacity=".5"/>
+    <g transform="translate(0 -58) rotate(30)">
+      <ellipse rx="10" ry="14" fill="#B4532A"/>
+      <path d="M0-10c4 3 4 7 0 10s-4 7 0 10" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <rect x="26" y="544" width="312" height="34" rx="17" fill="#FAF6F0" opacity=".92"/>
+  <text x="44" y="566" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6B584E">Placeholder foto — ganti dengan foto asli</text>
+</svg>
