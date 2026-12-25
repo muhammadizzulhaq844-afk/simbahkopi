@@ -59,57 +59,107 @@ if (header && navToggle && primaryNav) {
   });
 }
 
-/* ---------- Katalog: pemilih gilingan -> draft WhatsApp ---------- */
+/* ---------- Katalog + kotak pesanan ---------- */
 const productCards = Array.from(document.querySelectorAll(".product"));
 
-function setCardGrind(card, grind) {
-  card.dataset.grind = grind;
+const orderModal = document.getElementById("order-modal");
+const orderImage = document.getElementById("order-image");
+const orderTag = document.getElementById("order-tag");
+const orderTitle = document.getElementById("order-title");
+const orderPrice = document.getElementById("order-price");
+const orderUnit = document.getElementById("order-unit");
+const orderGrindBox = document.getElementById("order-grind");
+const orderNote = document.getElementById("order-note");
+const orderSubmit = document.getElementById("order-submit");
+const orderGrindButtons = Array.from(document.querySelectorAll("[data-order-grind]"));
 
-  card.querySelectorAll(".product-grind .chip").forEach((chip) => {
-    const active = chip.dataset.grind === grind;
-    chip.classList.toggle("is-active", active);
-    chip.setAttribute("aria-pressed", String(active));
+let activeCard = null;
+
+function setOrderGrind(grind) {
+  orderGrindButtons.forEach((btn) => {
+    const active = btn.dataset.orderGrind === grind;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
 
-  const link = card.querySelector(".product-wa");
-  if (link) link.href = waUrl(MESSAGES.order(card.dataset.variant, grind));
+  if (!activeCard) return;
+  activeCard.dataset.grind = grind;
+  orderSubmit.href = waUrl(MESSAGES.order(activeCard.dataset.variant, grind));
 }
 
-productCards.forEach((card) => {
-  const activeChip = card.querySelector(".product-grind .chip.is-active");
-  const initialGrind = card.dataset.grind || (activeChip ? activeChip.dataset.grind : "");
-  setCardGrind(card, initialGrind);
+function updateOrderLink() {
+  if (!activeCard) return;
+  orderSubmit.href = waUrl(MESSAGES.order(activeCard.dataset.variant, activeCard.dataset.grind || ""));
+}
 
-  card.querySelectorAll(".product-grind .chip").forEach((chip) => {
-    chip.addEventListener("click", () => setCardGrind(card, chip.dataset.grind));
-  });
-});
+function openOrder(card) {
+  if (!card || !orderModal) return;
+  activeCard = card;
 
-/* Chip global: mengubah gilingan semua varian sekaligus (override per item tetap bisa) */
-const globalChips = Array.from(document.querySelectorAll("[data-global-grind]"));
+  const img = card.querySelector(".product-media img");
+  const tag = card.querySelector(".tag");
+  const price = card.querySelector(".price");
+  const unit = card.querySelector(".price-unit");
 
-globalChips.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    const grind = chip.dataset.globalGrind;
+  orderImage.src = img ? img.getAttribute("src") : "";
+  orderImage.alt = img ? img.getAttribute("alt") || "" : "";
+  orderTag.textContent = tag ? tag.textContent.trim() : "";
+  orderTag.hidden = !tag;
+  orderTitle.textContent = card.dataset.variant;
+  orderPrice.textContent = price ? price.textContent.trim() : "";
+  orderUnit.textContent = unit ? unit.textContent.trim() : "";
 
-    globalChips.forEach((other) => {
-      const active = other === chip;
-      other.classList.toggle("is-active", active);
-      other.setAttribute("aria-pressed", String(active));
+  const withGrind = card.dataset.grind !== "";
+  orderGrindBox.hidden = !withGrind;
+  orderNote.hidden = withGrind;
+
+  if (withGrind) {
+    setOrderGrind(card.dataset.grind || "Sedang");
+  } else {
+    updateOrderLink();
+  }
+
+  orderModal.showModal();
+  document.body.classList.add("modal-open");
+}
+
+function closeOrder() {
+  if (orderModal && orderModal.open) orderModal.close();
+}
+
+if (orderModal) {
+  document.querySelectorAll("[data-order-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const variant = btn.dataset.orderVariant;
+      const card = variant
+        ? productCards.find((item) => item.dataset.variant === variant)
+        : btn.closest(".product");
+      openOrder(card);
     });
-
-    productCards.forEach((card) => {
-      if (card.querySelector(".product-grind")) setCardGrind(card, grind);
-    });
   });
-});
 
-/* ---------- Tautan WhatsApp lain (header, hero, penutup, footer) ---------- */
-document.querySelectorAll('a[data-wa="product"]').forEach((link) => {
-  if (link.closest(".product")) return; // sudah diisi oleh logika katalog
-  link.href = waUrl(MESSAGES.order(link.dataset.variant, link.dataset.grind || ""));
-});
+  orderGrindButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setOrderGrind(btn.dataset.orderGrind));
+  });
 
+  orderSubmit.addEventListener("click", closeOrder);
+
+  orderModal.querySelectorAll("[data-order-close]").forEach((btn) => {
+    btn.addEventListener("click", closeOrder);
+  });
+
+  orderModal.addEventListener("click", (event) => {
+    if (event.target === orderModal) closeOrder();
+  });
+
+  orderModal.addEventListener("close", () => {
+    if (orderModal.open) return;
+    document.body.classList.remove("modal-open");
+    activeCard = null;
+  });
+}
+
+/* ---------- Tautan WhatsApp lain (header, penutup, footer) ---------- */
 document.querySelectorAll('a[data-wa="default"]').forEach((link) => {
   link.href = waUrl(MESSAGES.default);
 });

@@ -63,14 +63,13 @@
           <h1 id="hero-title">Fokus Sepanjang Hari Tanpa Perih di Perut, <em>ala Seduhan Simbah.</em></h1>
           <p class="lead">Kopi bubuk murni dan racikan rempah pilihan—tanpa perisa sintetis, tanpa campuran jagung, disangrai dalam batch kecil agar aromanya tetap terjaga.</p>
           <div class="hero-cta">
-            <!-- CTA utama: default Simbah Hitam Murni, gilingan Sedang -->
-            <a class="btn btn-primary btn-lg" data-wa="product" data-variant="Simbah Hitam Murni" data-grind="Sedang" href="#" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-              Pesan via WhatsApp
-            </a>
+            <!-- CTA utama: buka kotak pesan untuk Simbah Hitam Murni -->
+            <button class="btn btn-primary btn-lg" type="button" data-order-open data-order-variant="Simbah Hitam Murni">
+              Pesan Sekarang
+            </button>
             <a class="btn btn-ghost btn-lg" href="#varian">Lihat Varian Kopi</a>
           </div>
-          <p class="micro-note"><span>Sangrai segar</span><span>Pilih gilingan kasar/sedang/halus</span><span>QRIS &amp; Transfer</span></p>
+          <p class="micro-note"><span>Sangrai segar</span><span>Gilingan dari biji utuh sampai halus</span><span>QRIS &amp; Transfer</span></p>
         </div>
 
         <figure class="hero-media">
@@ -121,18 +120,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="varian-title" class="section-title">Pilihan Kopi Bubuk</h2>
-          <p class="section-sub">Pilih tingkat gilingan lalu klik pesan untuk mengirim format otomatis ke WhatsApp.</p>
-        </div>
-
-        <!-- Kontrol gilingan global: mengubah semua varian sekaligus -->
-        <div class="grind-global">
-          <span class="grind-label" id="global-grind-label">Gilingan untuk semua varian</span>
-          <div class="chip-row" role="group" aria-labelledby="global-grind-label">
-            <button class="chip" type="button" data-global-grind="Biji Utuh" aria-pressed="false">Biji Utuh</button>
-            <button class="chip" type="button" data-global-grind="Kasar" aria-pressed="false">Kasar</button>
-            <button class="chip is-active" type="button" data-global-grind="Sedang" aria-pressed="true">Sedang</button>
-            <button class="chip" type="button" data-global-grind="Halus" aria-pressed="false">Halus</button>
-          </div>
+          <p class="section-sub">Pilih kopi yang Anda mau, lalu klik Pesan untuk memilih tingkat kelembutan gilingan dan melanjutkan ke WhatsApp.</p>
         </div>
 
         <div class="product-grid">
@@ -152,19 +140,9 @@
               <p class="product-notes">Body tebal, cokelat gelap, pas untuk tubruk &amp; kopi susu rumahan.</p>
               <!-- [HARGA] placeholder, ganti dengan harga asli -->
               <p class="product-price"><span class="price">Rp28.000</span><span class="price-unit">/ 200gr</span></p>
-              <div class="product-grind">
-                <span class="grind-label" id="grind-hitam">Gilingan</span>
-                <div class="chip-row" role="group" aria-labelledby="grind-hitam">
-                  <button class="chip chip-sm" type="button" data-grind="Biji Utuh" aria-pressed="false">Biji Utuh</button>
-                  <button class="chip chip-sm" type="button" data-grind="Kasar" aria-pressed="false">Kasar</button>
-                  <button class="chip chip-sm is-active" type="button" data-grind="Sedang" aria-pressed="true">Sedang</button>
-                  <button class="chip chip-sm" type="button" data-grind="Halus" aria-pressed="false">Halus</button>
-                </div>
-              </div>
-              <a class="btn btn-primary product-wa" data-wa="product" href="#" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-                Pesan via WhatsApp
-              </a>
+              <button class="btn btn-primary product-order" type="button" data-order-open>
+                Pesan
+              </button>
             </div>
           </article>
 
@@ -183,19 +161,9 @@
               <p class="product-notes">Aroma halus, notes karamel &amp; buah tipis, nyaman untuk penikmat kopi tanpa gula.</p>
               <!-- [HARGA] placeholder, ganti dengan harga asli -->
               <p class="product-price"><span class="price">Rp45.000</span><span class="price-unit">/ 200gr</span></p>
-              <div class="product-grind">
-                <span class="grind-label" id="grind-lembut">Gilingan</span>
-                <div class="chip-row" role="group" aria-labelledby="grind-lembut">
-                  <button class="chip chip-sm" type="button" data-grind="Biji Utuh" aria-pressed="false">Biji Utuh</button>
-                  <button class="chip chip-sm" type="button" data-grind="Kasar" aria-pressed="false">Kasar</button>
-                  <button class="chip chip-sm is-active" type="button" data-grind="Sedang" aria-pressed="true">Sedang</button>
-                  <button class="chip chip-sm" type="button" data-grind="Halus" aria-pressed="false">Halus</button>
-                </div>
-              </div>
-              <a class="btn btn-primary product-wa" data-wa="product" href="#" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-                Pesan via WhatsApp
-              </a>
+              <button class="btn btn-primary product-order" type="button" data-order-open>
+                Pesan
+              </button>
             </div>
           </article>
 
@@ -214,19 +182,9 @@
               <p class="product-notes">Hangat menenangkan untuk cuaca dingin atau lembur.</p>
               <!-- [HARGA] placeholder, ganti dengan harga asli -->
               <p class="product-price"><span class="price">Rp35.000</span><span class="price-unit">/ 200gr</span></p>
-              <div class="product-grind">
-                <span class="grind-label" id="grind-rempah">Gilingan</span>
-                <div class="chip-row" role="group" aria-labelledby="grind-rempah">
-                  <button class="chip chip-sm" type="button" data-grind="Biji Utuh" aria-pressed="false">Biji Utuh</button>
-                  <button class="chip chip-sm" type="button" data-grind="Kasar" aria-pressed="false">Kasar</button>
-                  <button class="chip chip-sm is-active" type="button" data-grind="Sedang" aria-pressed="true">Sedang</button>
-                  <button class="chip chip-sm" type="button" data-grind="Halus" aria-pressed="false">Halus</button>
-                </div>
-              </div>
-              <a class="btn btn-primary product-wa" data-wa="product" href="#" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-                Pesan via WhatsApp
-              </a>
+              <button class="btn btn-primary product-order" type="button" data-order-open>
+                Pesan
+              </button>
             </div>
           </article>
 
@@ -246,10 +204,9 @@
               <!-- [HARGA] placeholder, ganti dengan harga asli -->
               <p class="product-price"><span class="price">Rp32.000</span><span class="price-unit">/ 5 pcs</span></p>
               <p class="product-note">Sachet siap seduh — tidak perlu digiling.</p>
-              <a class="btn btn-primary product-wa" data-wa="product" href="#" target="_blank" rel="noopener">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-                Pesan via WhatsApp
-              </a>
+              <button class="btn btn-primary product-order" type="button" data-order-open>
+                Pesan
+              </button>
             </div>
           </article>
 
@@ -344,7 +301,7 @@
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>Bisa. Pilih Biji Utuh, Kasar, Sedang, atau Halus pada tiap varian sebelum menekan tombol pesan. Pilihan itu otomatis masuk ke pesan WhatsApp Anda. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
+                <p>Bisa. Klik tombol Pesan pada varian yang Anda mau, lalu pilih tingkat kelembutan gilingan di kotak pesanan: Biji Utuh, Kasar, Sedang, atau Halus. Pilihan itu otomatis masuk ke pesan WhatsApp Anda. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
               </div>
             </details>
 
@@ -433,6 +390,62 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= KOTAK PESANAN (DIALOG) ================= -->
+  <dialog class="order-modal" id="order-modal" aria-labelledby="order-title">
+    <div class="order-inner">
+      <button class="order-close" type="button" data-order-close aria-label="Tutup kotak pesanan">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <p class="order-eyebrow">Pesanan Anda</p>
+
+      <div class="order-product">
+        <figure class="order-product-media">
+          <img id="order-image" src="" alt="" width="800" height="600">
+        </figure>
+        <div class="order-product-info">
+          <span class="tag" id="order-tag"></span>
+          <h2 class="order-title" id="order-title"></h2>
+          <p class="order-price"><span class="price" id="order-price"></span><span class="price-unit" id="order-unit"></span></p>
+        </div>
+      </div>
+
+      <div class="order-grind" id="order-grind">
+        <p class="grind-label" id="order-grind-label">Pilih tingkat kelembutan gilingan</p>
+        <div class="grind-options" role="group" aria-labelledby="order-grind-label">
+          <button class="grind-option" type="button" data-order-grind="Biji Utuh" aria-pressed="false">
+            <span class="grind-radio" aria-hidden="true"></span>
+            <span class="grind-option-title">Biji Utuh</span>
+            <span class="grind-option-desc">Belum digiling. Biji kopi utuh, digiling sendiri di rumah.</span>
+          </button>
+          <button class="grind-option" type="button" data-order-grind="Kasar" aria-pressed="false">
+            <span class="grind-radio" aria-hidden="true"></span>
+            <span class="grind-option-title">Kasar</span>
+            <span class="grind-option-desc">Seperti pasir garam. Untuk tubruk dan French press.</span>
+          </button>
+          <button class="grind-option is-active" type="button" data-order-grind="Sedang" aria-pressed="true">
+            <span class="grind-radio" aria-hidden="true"></span>
+            <span class="grind-option-title">Sedang</span>
+            <span class="grind-option-desc">Seperti pasir gula. Pas untuk tubruk dan kopi susu.</span>
+          </button>
+          <button class="grind-option" type="button" data-order-grind="Halus" aria-pressed="false">
+            <span class="grind-radio" aria-hidden="true"></span>
+            <span class="grind-option-title">Halus</span>
+            <span class="grind-option-desc">Seperti tepung. Untuk espresso dan tubruk pekat.</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="order-note" id="order-note" hidden>Sachet siap seduh — tidak perlu digiling.</p>
+
+      <a class="btn btn-primary btn-lg order-submit" id="order-submit" href="#" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
+        Pesan via WhatsApp
+      </a>
+      <p class="order-hint">WhatsApp terbuka dengan pesanan yang sudah terisi. Tinggal tekan kirim.</p>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

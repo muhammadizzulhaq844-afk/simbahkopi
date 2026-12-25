@@ -63,6 +63,8 @@ p { margin: 0; }
 
 img { max-width: 100%; display: block; }
 
+[hidden] { display: none !important; }
+
 a { color: inherit; }
 
 ::selection { background: var(--accent); color: #fff; }
@@ -433,16 +435,6 @@ a { color: inherit; }
   text-wrap: pretty;
 }
 
-.grind-global {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .75rem 1rem;
-  padding-bottom: 1.5rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
 .grind-label {
   font-size: .75rem;
   font-weight: 700;
@@ -450,36 +442,6 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--text-muted);
 }
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.chip {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: .5rem 1rem;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  font-family: var(--font-body);
-  font-size: .9rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-.chip.is-active,
-.chip.is-active:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-.chip-sm { padding: .4rem .85rem; font-size: .84rem; }
 
 .product-grid {
   display: grid;
@@ -572,17 +534,6 @@ a { color: inherit; }
   color: var(--text-muted);
 }
 
-.product-grind {
-  width: 100%;
-  padding-top: 1.1rem;
-  margin-bottom: 1.35rem;
-  border-top: 1px solid var(--border-subtle);
-}
-.product-grind .grind-label {
-  display: block;
-  margin-bottom: .6rem;
-}
-
 .product-note {
   width: 100%;
   padding-top: 1.1rem;
@@ -592,7 +543,7 @@ a { color: inherit; }
   color: var(--text-muted);
 }
 
-.product-wa { margin-top: auto; }
+.product-order { margin-top: auto; }
 
 /* ---------- Edukasi & Riset ---------- */
 .research {
@@ -941,6 +892,233 @@ a { color: inherit; }
   border-top: 1px solid var(--border-subtle);
   font-size: .82rem;
   color: var(--text-muted);
+}
+
+/* ---------- Kotak pesanan (dialog) ---------- */
+body.modal-open { overflow: hidden; }
+
+.order-modal {
+  width: min(100% - 2rem, 560px);
+  max-height: min(90dvh, 800px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 32px 80px -24px rgba(44, 30, 22, .5);
+  overflow: hidden;
+}
+
+.order-modal::backdrop {
+  background: rgba(44, 30, 22, .55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.order-modal[open] { animation: order-pop .22s ease; }
+
+@keyframes order-pop {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes order-sheet {
+  from { opacity: .6; transform: translateY(48px); }
+  to { opacity: 1; transform: none; }
+}
+
+.order-inner {
+  position: relative;
+  max-height: inherit;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  padding-bottom: calc(clamp(1.25rem, 4vw, 1.75rem) + env(safe-area-inset-bottom));
+}
+
+.order-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.order-close:hover { border-color: var(--accent); color: var(--accent); }
+.order-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.order-eyebrow {
+  margin-bottom: .9rem;
+  padding-right: 2.75rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.order-product-media {
+  flex: none;
+  width: 88px;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: #EFE5D8;
+}
+.order-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.order-title {
+  margin: .35rem 0 .3rem;
+  font-size: clamp(1.25rem, 3vw, 1.45rem);
+}
+
+.order-price {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+}
+.order-price .price { font-size: 1.2rem; }
+
+.order-grind { padding-top: 1.15rem; }
+.order-grind .grind-label { margin-bottom: .7rem; }
+
+.grind-options {
+  display: grid;
+  gap: .55rem;
+}
+
+@media (min-width: 360px) {
+  .grind-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.grind-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .65rem;
+  align-items: start;
+  width: 100%;
+  padding: .75rem .85rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-body);
+  text-align: left;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.grind-option:hover { border-color: var(--accent); }
+.grind-option.is-active {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.grind-radio {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: .12rem;
+  border: 1.5px solid rgba(44, 30, 22, .35);
+  border-radius: 50%;
+  transition: border-color .15s ease;
+}
+.grind-option.is-active .grind-radio { border-color: var(--accent); }
+.grind-option.is-active .grind-radio::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.grind-option-title {
+  grid-column: 2;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.grind-option-desc {
+  grid-column: 2;
+  margin-top: .15rem;
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.order-note {
+  margin-top: 1.15rem;
+  padding: .85rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+.order-submit {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.order-hint {
+  margin-top: .75rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Layar kecil: kotak pesanan tampil seperti lembar dari bawah */
+@media (max-width: 639.98px) {
+  .order-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+  .order-modal[open] { animation-name: order-sheet; }
 }
 
 /* ---------- Gerak minimal ---------- */
