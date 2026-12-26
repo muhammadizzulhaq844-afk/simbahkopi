@@ -468,6 +468,11 @@ a { color: inherit; }
   padding-block: var(--section-y);
 }
 
+/* Konten etalase dibuat sedikit lebih ramping dari bagian lain */
+.catalog .container {
+  max-width: calc(960px + 2 * var(--gutter));
+}
+
 .section-head {
   display: grid;
   gap: .9rem;
