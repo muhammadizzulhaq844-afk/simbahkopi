@@ -437,6 +437,16 @@
         Pesan via WhatsApp
       </a>
       <p class="order-hint">WhatsApp terbuka dengan pesanan yang sudah terisi. Tinggal tekan kirim.</p>
+
+      <div class="order-pay" id="order-pay" hidden>
+        <p class="order-divider"><span>atau bayar online</span></p>
+        <button class="btn btn-ghost btn-lg order-submit order-pay-button" id="order-pay-button" type="button" aria-disabled="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span id="order-pay-text">Bayar Online via Midtrans</span>
+        </button>
+        <p class="order-hint">QRIS, virtual account, GoPay/ShopeePay, dan kartu. Ongkir dihitung terpisah via WhatsApp.</p>
+      </div>
+      <p class="order-status" id="order-status" role="status" hidden></p>
     </div>
   </dialog>
 

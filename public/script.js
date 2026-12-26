@@ -85,11 +85,25 @@ const orderNote = document.getElementById("order-note");
 const orderSubmit = document.getElementById("order-submit");
 const orderWeightButtons = Array.from(document.querySelectorAll("[data-order-weight]"));
 const orderGrindButtons = Array.from(document.querySelectorAll("[data-order-grind]"));
+const orderPay = document.getElementById("order-pay");
+const orderPayButton = document.getElementById("order-pay-button");
+const orderPayText = document.getElementById("order-pay-text");
+const orderStatus = document.getElementById("order-status");
 
 let activeCard = null;
 
 function formatRupiah(amount) {
   return "Rp" + Math.round(amount).toLocaleString("id-ID");
+}
+
+function setOrderActionsDisabled(disabled) {
+  [orderSubmit, orderPayButton].forEach((btn) => {
+    if (!btn) return;
+    btn.classList.toggle("is-disabled", disabled);
+    if (disabled) btn.setAttribute("aria-disabled", "true");
+    else btn.removeAttribute("aria-disabled");
+  });
+  if (orderSubmit && disabled) orderSubmit.removeAttribute("href");
 }
 
 function updateOrderSummary() {
@@ -104,16 +118,13 @@ function updateOrderSummary() {
   if (withWeight && !weight) {
     orderPriceRow.hidden = true;
     orderPriceHint.hidden = false;
-    orderSubmit.removeAttribute("href");
-    orderSubmit.classList.add("is-disabled");
-    orderSubmit.setAttribute("aria-disabled", "true");
+    setOrderActionsDisabled(true);
     return;
   }
 
   orderPriceRow.hidden = false;
   orderPriceHint.hidden = true;
-  orderSubmit.classList.remove("is-disabled");
-  orderSubmit.removeAttribute("aria-disabled");
+  setOrderActionsDisabled(false);
   orderSubmit.href = waUrl(MESSAGES.order(variant, grind, withWeight ? weight : ""));
 
   if (!withWeight) return;
@@ -136,6 +147,7 @@ function setOrderGrind(grind) {
 
   if (!activeCard) return;
   activeCard.dataset.grind = grind;
+  setOrderStatus("");
   updateOrderSummary();
 }
 
@@ -148,6 +160,7 @@ function setOrderWeight(grams) {
 
   if (!activeCard) return;
   activeCard.dataset.weight = grams;
+  setOrderStatus("");
   updateOrderSummary();
 }
 
@@ -183,6 +196,7 @@ function openOrder(card) {
     });
   }
 
+  setOrderStatus("");
   if (withGrind) setOrderGrind(card.dataset.grind || "Sedang");
   updateOrderSummary();
 
@@ -233,8 +247,125 @@ if (orderModal) {
     if (orderModal.open) return;
     document.body.classList.remove("modal-open");
     activeCard = null;
+    setOrderStatus("");
   });
+
+  if (orderPayButton) orderPayButton.addEventListener("click", payOnline);
 }
+
+/* ---------- Pembayaran online (Midtrans Snap) ---------- */
+const PAY_LABEL = "Bayar Online via Midtrans";
+let paymentConfig = null;
+let snapPromise = null;
+let paying = false;
+
+function setOrderStatus(message, tone) {
+  if (!orderStatus) return;
+  orderStatus.textContent = message || "";
+  orderStatus.hidden = !message;
+  orderStatus.classList.toggle("is-success", tone === "success");
+  orderStatus.classList.toggle("is-error", tone === "error");
+}
+
+function loadSnap(cfg) {
+  if (window.snap) return Promise.resolve();
+  if (snapPromise) return snapPromise;
+
+  snapPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = cfg.environment === "production"
+      ? "https://app.midtrans.com/snap/snap.js"
+      : "https://app.sandbox.midtrans.com/snap/snap.js";
+    script.setAttribute("data-client-key", cfg.clientKey);
+    script.onload = () => resolve();
+    script.onerror = () => {
+      snapPromise = null;
+      reject(new Error("Gagal memuat Midtrans. Periksa koneksi internet Anda."));
+    };
+    document.head.appendChild(script);
+  });
+
+  return snapPromise;
+}
+
+function resetPayButton() {
+  paying = false;
+  if (orderPayText) orderPayText.textContent = PAY_LABEL;
+  updateOrderSummary();
+}
+
+async function payOnline() {
+  if (!paymentConfig || !activeCard || paying) return;
+  if (orderPayButton.getAttribute("aria-disabled") === "true") return;
+
+  const withWeight = activeCard.hasAttribute("data-weight");
+  const payload = {
+    variant: activeCard.dataset.variant,
+    weight: withWeight ? Number(activeCard.dataset.weight) : null,
+    grind: activeCard.dataset.grind || "",
+  };
+
+  paying = true;
+  setOrderStatus("");
+  if (orderPayText) orderPayText.textContent = "Memuat pembayaran…";
+  orderPayButton.classList.add("is-disabled");
+  orderPayButton.setAttribute("aria-disabled", "true");
+
+  try {
+    const res = await fetch("/api/create-transaction", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.token) {
+      throw new Error(data.error || "Gagal membuat transaksi pembayaran.");
+    }
+
+    await loadSnap(paymentConfig);
+
+    window.snap.pay(data.token, {
+      onSuccess: () => {
+        resetPayButton();
+        setOrderStatus(`Pembayaran berhasil. Terima kasih! Pesanan ${data.orderId} segera kami proses.`, "success");
+      },
+      onPending: () => {
+        resetPayButton();
+        setOrderStatus(`Pembayaran ${data.orderId} menunggu diselesaikan. Selesaikan pembayaran Anda, lalu cek kembali.`, "pending");
+      },
+      onError: () => {
+        resetPayButton();
+        setOrderStatus("Pembayaran gagal. Silakan coba lagi.", "error");
+      },
+      onClose: () => {
+        resetPayButton();
+        if (orderStatus && orderStatus.hidden) {
+          setOrderStatus("Jendela pembayaran ditutup. Tekan Bayar Online untuk mencoba lagi.");
+        }
+      },
+    });
+  } catch (err) {
+    resetPayButton();
+    setOrderStatus(err && err.message ? err.message : "Pembayaran online sedang tidak tersedia.", "error");
+  }
+}
+
+async function initPaymentConfig() {
+  if (!orderPay || !orderPayButton) return;
+  try {
+    const res = await fetch("/api/payment-config", { headers: { Accept: "application/json" } });
+    if (!res.ok) return;
+    const cfg = await res.json();
+    if (!cfg || !cfg.enabled) return;
+    paymentConfig = cfg;
+    orderPay.hidden = false;
+    updateOrderSummary();
+  } catch {
+    /* Pembayaran online tidak tersedia; pesanan lewat WhatsApp tetap jalan. */
+  }
+}
+
+initPaymentConfig();
 
 /* ---------- Tautan WhatsApp lain (header, penutup, footer) ---------- */
 document.querySelectorAll('a[data-wa="default"]').forEach((link) => {

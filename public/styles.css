@@ -1195,6 +1195,50 @@ body.modal-open { overflow: hidden; }
   cursor: not-allowed;
 }
 
+.order-pay { margin-top: 1.1rem; }
+
+.order-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.order-divider::before,
+.order-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.order-pay .order-submit { margin-top: 0; }
+
+.order-status {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.order-status.is-success {
+  background: var(--accent-alt-soft);
+  border-color: var(--accent-alt);
+  color: var(--accent-alt);
+}
+.order-status.is-error {
+  background: #FBEDE6;
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
 .order-hint {
   margin-top: .75rem;
   font-size: .8rem;
