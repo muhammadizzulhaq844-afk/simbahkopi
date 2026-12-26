@@ -112,7 +112,7 @@
         <div class="product-grid">
 
           <!-- Varian 1 -->
-          <article class="product" data-variant="Simbah Hitam Murni" data-grind="Sedang" data-weight="200">
+          <article class="product" data-variant="Simbah Hitam Murni" data-grind="Sedang" data-weight="">
             <figure class="product-media">
               <img src="assets/hitam-murni.webp" width="1344" height="756" alt="Kemasan kopi Simbah Hitam Murni di atas meja kayu dengan biji kopi dan semangkuk kopi bubuk" loading="lazy">
             </figure>
@@ -132,7 +132,7 @@
           </article>
 
           <!-- Varian 2 -->
-          <article class="product" data-variant="Kopi Arabika" data-grind="Sedang" data-weight="200">
+          <article class="product" data-variant="Kopi Arabika" data-grind="Sedang" data-weight="">
             <figure class="product-media">
               <img src="assets/lembut.webp" width="1344" height="726" alt="Kemasan kopi Kopi Arabika di atas meja kayu dengan biji kopi dan semangkuk kopi bubuk" loading="lazy">
             </figure>
@@ -152,7 +152,7 @@
           </article>
 
           <!-- Varian 3 -->
-          <article class="product" data-variant="Simbah Rempah" data-grind="Sedang" data-weight="200">
+          <article class="product" data-variant="Simbah Rempah" data-grind="Sedang" data-weight="">
             <figure class="product-media">
               <img src="assets/rempah.webp" width="1344" height="726" alt="Kemasan kopi Simbah Rempah di atas meja kayu dengan biji kopi dan semangkuk kopi bubuk" loading="lazy">
             </figure>
@@ -172,7 +172,7 @@
           </article>
 
           <!-- Varian 4: tanpa pemilih gilingan (sachet siap seduh) -->
-          <article class="product" data-variant="Paket Coba Harian" data-grind="" data-weight="">
+          <article class="product" data-variant="Paket Coba Harian" data-grind="">
             <figure class="product-media">
               <img src="assets/drip-bag.webp" width="1344" height="726" alt="Kemasan Paket Coba Harian Kopi Simbah di atas meja kayu dengan biji kopi dan semangkuk kopi bubuk" loading="lazy">
             </figure>
@@ -390,13 +390,14 @@
           <span class="tag" id="order-tag"></span>
           <h2 class="order-title" id="order-title"></h2>
           <p class="order-price"><span class="price" id="order-price"></span><span class="price-unit" id="order-unit"></span></p>
+          <p class="order-price-hint" id="order-price-hint" hidden>Pilih berat untuk melihat harga</p>
         </div>
       </div>
 
       <div class="order-weight" id="order-weight">
         <p class="grind-label" id="order-weight-label">Pilih berat</p>
         <div class="weight-options" role="group" aria-labelledby="order-weight-label">
-          <button class="weight-chip is-active" type="button" data-order-weight="200" aria-pressed="true">200 gr</button>
+          <button class="weight-chip" type="button" data-order-weight="200" aria-pressed="false">200 gr</button>
           <button class="weight-chip" type="button" data-order-weight="400" aria-pressed="false">400 gr</button>
           <button class="weight-chip" type="button" data-order-weight="600" aria-pressed="false">600 gr</button>
           <button class="weight-chip" type="button" data-order-weight="800" aria-pressed="false">800 gr</button>

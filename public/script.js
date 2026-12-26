@@ -77,6 +77,8 @@ const orderTag = document.getElementById("order-tag");
 const orderTitle = document.getElementById("order-title");
 const orderPrice = document.getElementById("order-price");
 const orderUnit = document.getElementById("order-unit");
+const orderPriceRow = orderPrice ? orderPrice.closest(".order-price") : null;
+const orderPriceHint = document.getElementById("order-price-hint");
 const orderWeightBox = document.getElementById("order-weight");
 const orderGrindBox = document.getElementById("order-grind");
 const orderNote = document.getElementById("order-note");
@@ -95,10 +97,26 @@ function updateOrderSummary() {
 
   const variant = activeCard.dataset.variant;
   const grind = activeCard.dataset.grind || "";
+  const withWeight = activeCard.hasAttribute("data-weight");
   const weight = activeCard.dataset.weight || "";
-  orderSubmit.href = waUrl(MESSAGES.order(variant, grind, weight));
 
-  if (!weight) return;
+  /* Produk berbasis berat: harga & tombol pesan menunggu pembeli memilih berat */
+  if (withWeight && !weight) {
+    orderPriceRow.hidden = true;
+    orderPriceHint.hidden = false;
+    orderSubmit.removeAttribute("href");
+    orderSubmit.classList.add("is-disabled");
+    orderSubmit.setAttribute("aria-disabled", "true");
+    return;
+  }
+
+  orderPriceRow.hidden = false;
+  orderPriceHint.hidden = true;
+  orderSubmit.classList.remove("is-disabled");
+  orderSubmit.removeAttribute("aria-disabled");
+  orderSubmit.href = waUrl(MESSAGES.order(variant, grind, withWeight ? weight : ""));
+
+  if (!withWeight) return;
 
   const priceEl = activeCard.querySelector(".price");
   const basePrice = parseInt((priceEl ? priceEl.textContent : "").replace(/[^\d]/g, ""), 10);
@@ -151,14 +169,22 @@ function openOrder(card) {
   orderUnit.textContent = unit ? unit.textContent.trim() : "";
 
   const withGrind = card.dataset.grind !== "";
-  const withWeight = (card.dataset.weight || "") !== "";
+  const withWeight = card.hasAttribute("data-weight");
   orderGrindBox.hidden = !withGrind;
   orderWeightBox.hidden = !withWeight;
   orderNote.hidden = withGrind;
 
-  if (withWeight) setOrderWeight(card.dataset.weight);
+  if (withWeight) {
+    const savedWeight = card.dataset.weight || "";
+    orderWeightButtons.forEach((btn) => {
+      const active = savedWeight !== "" && btn.dataset.orderWeight === savedWeight;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   if (withGrind) setOrderGrind(card.dataset.grind || "Sedang");
-  if (!withWeight && !withGrind) updateOrderSummary();
+  updateOrderSummary();
 
   orderModal.showModal();
   document.body.classList.add("modal-open");
@@ -187,7 +213,13 @@ if (orderModal) {
     btn.addEventListener("click", () => setOrderGrind(btn.dataset.orderGrind));
   });
 
-  orderSubmit.addEventListener("click", closeOrder);
+  orderSubmit.addEventListener("click", (event) => {
+    if (orderSubmit.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+      return;
+    }
+    closeOrder();
+  });
 
   orderModal.querySelectorAll("[data-order-close]").forEach((btn) => {
     btn.addEventListener("click", closeOrder);

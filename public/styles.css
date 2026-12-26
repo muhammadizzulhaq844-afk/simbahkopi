@@ -1059,6 +1059,12 @@ body.modal-open { overflow: hidden; }
 }
 .order-price .price { font-size: 1.35rem; }
 
+.order-price-hint {
+  font-size: .84rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
 .order-weight { padding-top: 1.15rem; }
 .order-weight .grind-label { margin-bottom: .7rem; }
 
@@ -1176,6 +1182,12 @@ body.modal-open { overflow: hidden; }
 .order-submit {
   width: 100%;
   margin-top: 1.25rem;
+}
+
+.order-submit.is-disabled {
+  opacity: .45;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 .order-hint {
