@@ -106,13 +106,13 @@
       <div class="container">
         <div class="section-head">
           <h2 id="varian-title" class="section-title">Pilihan Kopi Bubuk</h2>
-          <p class="section-sub">Pilih kopi yang Anda mau, lalu klik Pesan untuk memilih tingkat kelembutan gilingan dan melanjutkan ke WhatsApp.</p>
+          <p class="section-sub">Pilih kopi yang Anda mau, lalu klik Pesan untuk memilih berat, tingkat kelembutan gilingan, dan melanjutkan ke WhatsApp.</p>
         </div>
 
         <div class="product-grid">
 
           <!-- Varian 1 -->
-          <article class="product" data-variant="Simbah Hitam Murni" data-grind="Sedang">
+          <article class="product" data-variant="Simbah Hitam Murni" data-grind="Sedang" data-weight="200">
             <figure class="product-media">
               <!-- [FOTO PRODUK] Ganti dengan foto asli Simbah Hitam Murni (4:3) -->
               <img src="assets/hitam-murni.svg" width="800" height="600" alt="Kopi bubuk Simbah Hitam Murni dalam mangkuk kecil di atas meja kayu" loading="lazy">
@@ -133,17 +133,17 @@
           </article>
 
           <!-- Varian 2 -->
-          <article class="product" data-variant="Simbah Lembut" data-grind="Sedang">
+          <article class="product" data-variant="Kopi Arabika" data-grind="Sedang" data-weight="200">
             <figure class="product-media">
-              <!-- [FOTO PRODUK] Ganti dengan foto asli Simbah Lembut (4:3) -->
-              <img src="assets/lembut.svg" width="800" height="600" alt="Kopi bubuk Simbah Lembut dengan warna sangrai lebih terang di atas meja kayu" loading="lazy">
+              <!-- [FOTO PRODUK] Ganti dengan foto asli Kopi Arabika (4:3) -->
+              <img src="assets/lembut.svg" width="800" height="600" alt="Kopi bubuk arabika dengan warna sangrai lebih terang di atas meja kayu" loading="lazy">
             </figure>
             <div class="product-body">
               <div class="product-meta">
                 <span class="tag">Arabika Low-Acid</span>
                 <span class="product-weight">200gr</span>
               </div>
-              <h3 class="product-name">Simbah Lembut</h3>
+              <h3 class="product-name">Kopi Arabika</h3>
               <p class="product-notes">Aroma halus, notes karamel &amp; buah tipis, nyaman untuk penikmat kopi tanpa gula.</p>
               <!-- [HARGA] placeholder, ganti dengan harga asli -->
               <p class="product-price"><span class="price">Rp45.000</span><span class="price-unit">/ 200gr</span></p>
@@ -154,7 +154,7 @@
           </article>
 
           <!-- Varian 3 -->
-          <article class="product" data-variant="Simbah Rempah" data-grind="Sedang">
+          <article class="product" data-variant="Simbah Rempah" data-grind="Sedang" data-weight="200">
             <figure class="product-media">
               <!-- [FOTO PRODUK] Ganti dengan foto asli Simbah Rempah (4:3) -->
               <img src="assets/rempah.svg" width="800" height="600" alt="Kopi bubuk Simbah Rempah dengan jahe dan kayu manis di atas meja kayu" loading="lazy">
@@ -175,7 +175,7 @@
           </article>
 
           <!-- Varian 4: tanpa pemilih gilingan (sachet siap seduh) -->
-          <article class="product" data-variant="Paket Coba Harian" data-grind="">
+          <article class="product" data-variant="Paket Coba Harian" data-grind="" data-weight="">
             <figure class="product-media">
               <!-- [FOTO PRODUK] Ganti dengan foto asli Paket Coba Harian (4:3) -->
               <img src="assets/drip-bag.svg" width="800" height="600" alt="Paket Coba Harian Kopi Simbah dalam kemasan drip bag di atas meja kayu" loading="lazy">
@@ -287,7 +287,7 @@
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>Bisa. Klik tombol Pesan pada varian yang Anda mau, lalu pilih tingkat kelembutan gilingan di kotak pesanan: Biji Utuh, Kasar, Sedang, atau Halus. Pilihan itu otomatis masuk ke pesan WhatsApp Anda. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
+                <p>Bisa. Klik tombol Pesan pada varian yang Anda mau, lalu pilih berat (200 gr sampai 1 kg) dan tingkat kelembutan gilingan di kotak pesanan: Biji Utuh, Kasar, Sedang, atau Halus. Pilihan itu otomatis masuk ke pesan WhatsApp Anda. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
               </div>
             </details>
 
@@ -394,6 +394,17 @@
           <span class="tag" id="order-tag"></span>
           <h2 class="order-title" id="order-title"></h2>
           <p class="order-price"><span class="price" id="order-price"></span><span class="price-unit" id="order-unit"></span></p>
+        </div>
+      </div>
+
+      <div class="order-weight" id="order-weight">
+        <p class="grind-label" id="order-weight-label">Pilih berat</p>
+        <div class="weight-options" role="group" aria-labelledby="order-weight-label">
+          <button class="weight-chip is-active" type="button" data-order-weight="200" aria-pressed="true">200 gr</button>
+          <button class="weight-chip" type="button" data-order-weight="400" aria-pressed="false">400 gr</button>
+          <button class="weight-chip" type="button" data-order-weight="600" aria-pressed="false">600 gr</button>
+          <button class="weight-chip" type="button" data-order-weight="800" aria-pressed="false">800 gr</button>
+          <button class="weight-chip" type="button" data-order-weight="1000" aria-pressed="false">1 kg</button>
         </div>
       </div>
 

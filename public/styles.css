@@ -1059,6 +1059,38 @@ body.modal-open { overflow: hidden; }
 }
 .order-price .price { font-size: 1.35rem; }
 
+.order-weight { padding-top: 1.15rem; }
+.order-weight .grind-label { margin-bottom: .7rem; }
+
+.weight-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .45rem;
+}
+
+.weight-chip {
+  padding: .5rem .2rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: clamp(.8rem, 2.9vw, .9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.weight-chip:hover { border-color: var(--accent); color: var(--accent); }
+.weight-chip.is-active,
+.weight-chip.is-active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .order-grind { padding-top: 1.15rem; }
 .order-grind .grind-label { margin-bottom: .7rem; }
 

@@ -9,11 +9,20 @@ const CONFIG = {
   qty: 1,                    // jumlah default yang ditulis di draft pesan
 };
 
+const BASE_WEIGHT = 200;     // harga di kartu berlaku untuk 200 gram
+
+function weightLabel(grams) {
+  return Number(grams) >= 1000 ? "1 kg" : `${grams} gr`;
+}
+
 const MESSAGES = {
   default: "Halo Kopi Simbah, saya mau tanya tentang produk dan pemesanan.",
-  order(variant, grind) {
-    const grindPart = grind ? ` (gilingan: ${grind})` : "";
-    return `Halo Kopi Simbah, saya mau pesan ${variant}${grindPart} sejumlah ${CONFIG.qty}. Mohon info ongkir ke ${CONFIG.city} ya.`;
+  order(variant, grind, weight) {
+    const details = [];
+    if (grind) details.push(`gilingan: ${grind}`);
+    if (weight) details.push(weightLabel(weight));
+    const detailText = details.length ? ` (${details.join(", ")})` : "";
+    return `Halo Kopi Simbah, saya mau pesan ${variant}${detailText} sejumlah ${CONFIG.qty}. Mohon info ongkir ke ${CONFIG.city} ya.`;
   },
 };
 
@@ -68,12 +77,37 @@ const orderTag = document.getElementById("order-tag");
 const orderTitle = document.getElementById("order-title");
 const orderPrice = document.getElementById("order-price");
 const orderUnit = document.getElementById("order-unit");
+const orderWeightBox = document.getElementById("order-weight");
 const orderGrindBox = document.getElementById("order-grind");
 const orderNote = document.getElementById("order-note");
 const orderSubmit = document.getElementById("order-submit");
+const orderWeightButtons = Array.from(document.querySelectorAll("[data-order-weight]"));
 const orderGrindButtons = Array.from(document.querySelectorAll("[data-order-grind]"));
 
 let activeCard = null;
+
+function formatRupiah(amount) {
+  return "Rp" + Math.round(amount).toLocaleString("id-ID");
+}
+
+function updateOrderSummary() {
+  if (!activeCard) return;
+
+  const variant = activeCard.dataset.variant;
+  const grind = activeCard.dataset.grind || "";
+  const weight = activeCard.dataset.weight || "";
+  orderSubmit.href = waUrl(MESSAGES.order(variant, grind, weight));
+
+  if (!weight) return;
+
+  const priceEl = activeCard.querySelector(".price");
+  const basePrice = parseInt((priceEl ? priceEl.textContent : "").replace(/[^\d]/g, ""), 10);
+  const grams = Number(weight);
+  if (Number.isNaN(basePrice) || !grams) return;
+
+  orderPrice.textContent = formatRupiah(basePrice * (grams / BASE_WEIGHT));
+  orderUnit.textContent = `/ ${weightLabel(grams)}`;
+}
 
 function setOrderGrind(grind) {
   orderGrindButtons.forEach((btn) => {
@@ -84,12 +118,19 @@ function setOrderGrind(grind) {
 
   if (!activeCard) return;
   activeCard.dataset.grind = grind;
-  orderSubmit.href = waUrl(MESSAGES.order(activeCard.dataset.variant, grind));
+  updateOrderSummary();
 }
 
-function updateOrderLink() {
+function setOrderWeight(grams) {
+  orderWeightButtons.forEach((btn) => {
+    const active = btn.dataset.orderWeight === grams;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
   if (!activeCard) return;
-  orderSubmit.href = waUrl(MESSAGES.order(activeCard.dataset.variant, activeCard.dataset.grind || ""));
+  activeCard.dataset.weight = grams;
+  updateOrderSummary();
 }
 
 function openOrder(card) {
@@ -110,14 +151,14 @@ function openOrder(card) {
   orderUnit.textContent = unit ? unit.textContent.trim() : "";
 
   const withGrind = card.dataset.grind !== "";
+  const withWeight = (card.dataset.weight || "") !== "";
   orderGrindBox.hidden = !withGrind;
+  orderWeightBox.hidden = !withWeight;
   orderNote.hidden = withGrind;
 
-  if (withGrind) {
-    setOrderGrind(card.dataset.grind || "Sedang");
-  } else {
-    updateOrderLink();
-  }
+  if (withWeight) setOrderWeight(card.dataset.weight);
+  if (withGrind) setOrderGrind(card.dataset.grind || "Sedang");
+  if (!withWeight && !withGrind) updateOrderSummary();
 
   orderModal.showModal();
   document.body.classList.add("modal-open");
@@ -136,6 +177,10 @@ if (orderModal) {
         : btn.closest(".product");
       openOrder(card);
     });
+  });
+
+  orderWeightButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setOrderWeight(btn.dataset.orderWeight));
   });
 
   orderGrindButtons.forEach((btn) => {
