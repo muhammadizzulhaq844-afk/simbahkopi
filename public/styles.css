@@ -1247,6 +1247,162 @@ body.modal-open { overflow: hidden; }
   color: var(--text-muted);
 }
 
+/* ---------- Metode pembayaran ---------- */
+.order-payment-methods { padding-top: 1.15rem; }
+.order-payment-methods .grind-label { margin-bottom: .7rem; }
+
+.pay-method-groups {
+  display: grid;
+  gap: .85rem;
+}
+
+.pay-group-title {
+  margin-bottom: .45rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pay-method-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+@media (min-width: 480px) {
+  .pay-method-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.pay-method {
+  padding: .6rem .4rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-body);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.pay-method:hover { border-color: var(--accent); color: var(--accent); }
+.pay-method.is-active,
+.pay-method.is-active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Loading & sukses pembayaran ---------- */
+.order-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.order-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: order-spin .8s linear infinite;
+}
+
+@keyframes order-spin {
+  to { transform: rotate(360deg); }
+}
+
+.order-loading-text {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.order-loading-sub {
+  font-size: .85rem;
+  color: var(--text-muted);
+}
+
+.order-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding: 1.5rem 1rem 1rem;
+  text-align: center;
+}
+
+.order-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-alt-soft);
+  color: var(--accent-alt);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.order-success-title {
+  font-size: clamp(1.6rem, 3.5vw, 1.9rem);
+  color: var(--accent-alt);
+}
+
+.order-success-sub {
+  font-size: .95rem;
+  color: var(--text-muted);
+  max-width: 28em;
+}
+
+.order-success-summary {
+  width: 100%;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  text-align: left;
+}
+
+.success-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .35rem 0;
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+.success-row span:last-child {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.success-row-total {
+  margin-top: .4rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 1rem;
+}
+.success-row-total span:last-child {
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+#order-success-close { width: 100%; }
+
 /* Layar kecil: kotak pesanan tampil seperti lembar dari bawah */
 @media (max-width: 639.98px) {
   .order-modal {

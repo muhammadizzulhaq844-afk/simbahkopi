@@ -106,7 +106,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="varian-title" class="section-title">Pilihan Kopi Bubuk</h2>
-          <p class="section-sub">Pilih kopi yang Anda mau, lalu klik Pesan untuk memilih berat, tingkat kelembutan gilingan, dan melanjutkan ke WhatsApp.</p>
+          <p class="section-sub">Pilih kopi yang Anda mau, lalu klik Pesan untuk memilih berat, tingkat kelembutan gilingan, dan melanjutkan ke pembayaran.</p>
         </div>
 
         <div class="product-grid">
@@ -282,7 +282,7 @@
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>Bisa. Klik tombol Pesan pada varian yang Anda mau, lalu pilih berat (200 gr sampai 1 kg) dan tingkat kelembutan gilingan di kotak pesanan: Biji Utuh, Kasar, Sedang, atau Halus. Pilihan itu otomatis masuk ke pesan WhatsApp Anda. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
+                <p>Bisa. Klik tombol Pesan pada varian yang Anda mau, lalu pilih berat (200 gr sampai 1 kg) dan tingkat kelembutan gilingan di kotak pesanan: Biji Utuh, Kasar, Sedang, atau Halus. Pilihan itu dipakai saat pembayaran. Paket Coba Harian tidak digiling karena sudah dalam bentuk sachet.</p>
               </div>
             </details>
 
@@ -302,7 +302,7 @@
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>QRIS dan transfer bank. Detail nomor tujuan dikirim lewat WhatsApp setelah pesanan dikonfirmasi.</p>
+                <p>Transfer bank (BCA, BNI, Mandiri, BRI) dan e-wallet (GoPay, OVO, DANA, ShopeePay) melalui kotak pesanan.</p>
               </div>
             </details>
 
@@ -381,6 +381,7 @@
 
       <p class="order-eyebrow">Pesanan Anda</p>
 
+      <div class="order-step" id="order-step-detail">
       <div class="order-product">
         <figure class="order-product-media">
           <img id="order-image" src="" alt="" width="800" height="600">
@@ -432,20 +433,57 @@
 
       <p class="order-note" id="order-note" hidden>Sachet siap seduh — tidak perlu digiling.</p>
 
-      <a class="btn btn-primary btn-lg order-submit" id="order-submit" href="#" target="_blank" rel="noopener">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wa"></use></svg>
-        Pesan via WhatsApp
-      </a>
-      <p class="order-hint">WhatsApp terbuka dengan pesanan yang sudah terisi. Tinggal tekan kirim.</p>
+      <!-- Langkah 1: detail pesanan + metode pembayaran -->
+        <div class="order-payment-methods" id="order-payment-methods">
+          <p class="grind-label" id="order-pay-method-label">Pilih metode pembayaran</p>
+          <div class="pay-method-groups">
+            <div class="pay-group">
+              <p class="pay-group-title">Transfer Bank</p>
+              <div class="pay-method-list" role="group" aria-labelledby="order-pay-method-label">
+                <button class="pay-method" type="button" data-pay-method="bank-bca" aria-pressed="false">BCA</button>
+                <button class="pay-method" type="button" data-pay-method="bank-bni" aria-pressed="false">BNI</button>
+                <button class="pay-method" type="button" data-pay-method="bank-mandiri" aria-pressed="false">Mandiri</button>
+                <button class="pay-method" type="button" data-pay-method="bank-bri" aria-pressed="false">BRI</button>
+              </div>
+            </div>
+            <div class="pay-group">
+              <p class="pay-group-title">E-Wallet</p>
+              <div class="pay-method-list" role="group" aria-labelledby="order-pay-method-label">
+                <button class="pay-method" type="button" data-pay-method="ewallet-gopay" aria-pressed="false">GoPay</button>
+                <button class="pay-method" type="button" data-pay-method="ewallet-ovo" aria-pressed="false">OVO</button>
+                <button class="pay-method" type="button" data-pay-method="ewallet-dana" aria-pressed="false">DANA</button>
+                <button class="pay-method" type="button" data-pay-method="ewallet-shopeepay" aria-pressed="false">ShopeePay</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <div class="order-pay" id="order-pay" hidden>
-        <p class="order-divider"><span>atau bayar online</span></p>
-        <button class="btn btn-ghost btn-lg order-submit order-pay-button" id="order-pay-button" type="button" aria-disabled="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10h19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span id="order-pay-text">Bayar Online via Midtrans</span>
+        <button class="btn btn-primary btn-lg order-submit" id="order-submit" type="button">
+          Bayar Sekarang
         </button>
-        <p class="order-hint">QRIS, virtual account, GoPay/ShopeePay, dan kartu. Ongkir dihitung terpisah via WhatsApp.</p>
+        <p class="order-hint" id="order-hint">Pilih berat dan metode pembayaran untuk melanjutkan.</p>
       </div>
+
+      <!-- Langkah 2: memproses pembayaran -->
+      <div class="order-step" id="order-step-loading" hidden>
+        <div class="order-loading">
+          <div class="order-spinner" aria-hidden="true"></div>
+          <p class="order-loading-text">Memproses pembayaran...</p>
+          <p class="order-loading-sub">Jangan tutup halaman ini.</p>
+        </div>
+      </div>
+
+      <!-- Langkah 3: pembayaran berhasil -->
+      <div class="order-step" id="order-step-success" hidden>
+        <div class="order-success">
+          <div class="order-success-icon" aria-hidden="true">✓</div>
+          <h2 class="order-success-title">Pembayaran Berhasil</h2>
+          <p class="order-success-sub">Terima kasih! Pesanan Anda sedang kami proses.</p>
+          <div class="order-success-summary" id="order-success-summary"></div>
+          <button class="btn btn-primary btn-lg" id="order-success-close" type="button">Selesai</button>
+        </div>
+      </div>
+
       <p class="order-status" id="order-status" role="status" hidden></p>
     </div>
   </dialog>
