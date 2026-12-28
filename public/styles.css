@@ -1437,16 +1437,6 @@ body.modal-open { overflow: hidden; }
   to { transform: none; }
 }
 
-@keyframes chip-in {
-  from { opacity: 0; scale: .9; }
-  to { opacity: 1; scale: 1; }
-}
-
-@keyframes chip-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -10px; }
-}
-
 @keyframes icon-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -6px; }
@@ -1469,47 +1459,6 @@ html.js .hero .micro-note { --reveal-delay: 940ms; }
     transform: translate3d(0, calc(var(--hp, 0) * -36px), 0);
     opacity: calc(1 - var(--hp, 0) * 1.1);
     will-change: transform, opacity;
-  }
-}
-
-/* Chip kecil melayang di atas foto hero (gaya pil di video referensi) */
-.hero-chips { display: none; }
-
-@media (min-width: 1100px) {
-  .hero-chips {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .hero-chip {
-    position: absolute;
-    padding: .55rem 1rem;
-    background: rgba(255, 255, 255, .92);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-soft);
-    font-size: .84rem;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
-    color: var(--text-primary);
-    opacity: 0;
-    animation:
-      chip-in .8s var(--ease-out) both,
-      chip-float 6.5s ease-in-out infinite;
-  }
-  .hero-chip-1 { top: 20%; right: 6%; rotate: 4deg; color: var(--accent); animation-delay: .75s, 1s; }
-  .hero-chip-2 { top: 70%; right: 8%; rotate: -5deg; animation-delay: .95s, 1.6s; }
-  .hero-chip-3 {
-    top: 42%;
-    right: 27%;
-    rotate: 3deg;
-    background: var(--accent-alt);
-    border-color: var(--accent-alt);
-    color: var(--bg-primary);
-    animation-delay: 1.15s, .6s;
   }
 }
 
@@ -1596,7 +1545,6 @@ html.js [data-reveal="media"].is-revealed > img {
   html.js [data-reveal="media"] img { clip-path: none !important; transform: none !important; }
   html.js .hero-bg,
   html.js .hero-copy { transform: none !important; opacity: 1 !important; }
-  .hero-chip { animation: none !important; opacity: 1 !important; }
   .value-icon { animation: none !important; }
   .scroll-progress { display: none; }
 }
