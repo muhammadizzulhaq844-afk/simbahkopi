@@ -4,7 +4,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  waNumber: "[NOMOR_WA]",    // contoh: "6281234567890" — kode negara, tanpa "+" atau spasi
+  waNumber: "6281328689715",  // kode negara, tanpa "+" atau spasi
   city: "[Kota/Kecamatan]",  // kota/kecamatan tujuan pada draft pesan ongkir
   qty: 1,                    // jumlah default yang ditulis di draft pesan
 };
@@ -465,6 +465,7 @@ document.querySelectorAll('a[data-wa="default"]').forEach((link) => {
 });
 
 /* Tampilkan nomor WA dari CONFIG di footer */
+const waDisplay = CONFIG.waNumber.replace(/^62/, "0").replace(/(\d{4})(\d{4})(\d+)/, "$1-$2-$3");
 document.querySelectorAll("[data-wa-number]").forEach((el) => {
-  el.textContent = CONFIG.waNumber;
+  el.textContent = waDisplay;
 });
