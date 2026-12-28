@@ -360,6 +360,105 @@ function showPaymentSuccess() {
 }
 
 
+/* ---------- Transisi & animasi saat menggulir ---------- */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const heroSection = document.querySelector(".hero");
+
+/* Pecah judul menjadi kata-kata agar bisa naik satu per satu */
+function splitHeading(el) {
+  let index = 0;
+
+  const walk = (node) => {
+    Array.from(node.childNodes).forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const raw = child.textContent;
+        const words = raw.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+
+        const frag = document.createDocumentFragment();
+        if (/^\s/.test(raw)) frag.appendChild(document.createTextNode(" "));
+        words.forEach((wordText, i) => {
+          if (i > 0) frag.appendChild(document.createTextNode(" "));
+          const word = document.createElement("span");
+          word.className = "word";
+          const inner = document.createElement("span");
+          inner.className = "word-inner";
+          inner.style.setProperty("--i", String(index++));
+          inner.textContent = wordText;
+          word.appendChild(inner);
+          frag.appendChild(word);
+        });
+        if (/\s$/.test(raw)) frag.appendChild(document.createTextNode(" "));
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+        walk(child);
+      }
+    });
+  };
+
+  walk(el);
+}
+
+if (!reduceMotion) {
+  document.querySelectorAll("[data-split]").forEach(splitHeading);
+}
+
+/* Jeda berurutan untuk item di dalam satu grup */
+document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+  const items = Array.from(group.querySelectorAll(":scope > [data-reveal]"));
+  items.forEach((item, i) => item.style.setProperty("--reveal-delay", `${i * 90}ms`));
+});
+
+const revealTargets = Array.from(document.querySelectorAll("[data-reveal], [data-split]"));
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((el) => el.classList.add("is-revealed"));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  revealTargets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      /* Elemen yang sudah terlihat saat halaman dibuka langsung tampil */
+      window.requestAnimationFrame(() => el.classList.add("is-revealed"));
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+/* Garis kemajuan baca + efek hero mengikuti guliran */
+let scrollTick = false;
+
+function updateScrollEffects() {
+  scrollTick = false;
+  const root = document.documentElement;
+  const maxScroll = root.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  root.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+  if (heroSection && !reduceMotion) {
+    const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroSection.offsetHeight)));
+    heroSection.style.setProperty("--hp", heroProgress.toFixed(4));
+  }
+}
+
+function requestScrollEffects() {
+  if (scrollTick) return;
+  scrollTick = true;
+  window.requestAnimationFrame(updateScrollEffects);
+}
+
+window.addEventListener("scroll", requestScrollEffects, { passive: true });
+window.addEventListener("resize", requestScrollEffects);
+updateScrollEffects();
+
 /* ---------- Tautan WhatsApp lain (header, penutup, footer) ---------- */
 document.querySelectorAll('a[data-wa="default"]').forEach((link) => {
   link.href = waUrl(MESSAGES.default);
