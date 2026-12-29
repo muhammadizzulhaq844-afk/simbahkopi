@@ -9,10 +9,10 @@ const GRINDS = ["Biji Utuh", "Kasar", "Sedang", "Halus"];
 
 /* Harga harus sama dengan yang tampil di halaman (public/index.html) */
 const PRODUCTS = {
-  "Simbah Hitam Murni": { price: 28000, perWeight: true },
-  "Kopi Arabika": { price: 45000, perWeight: true },
-  "Simbah Rempah": { price: 35000, perWeight: true },
-  "Paket Coba Harian": { price: 32000, perWeight: false },
+  "Coffee Ebtighit": { price: 28000, perWeight: true },
+  "Light Roast": { price: 45000, perWeight: true },
+  "Arabika Sidikalang": { price: 35000, perWeight: true },
+  "Houvattit Coforee": { price: 32000, perWeight: false },
 };
 
 function midtransConfig() {
